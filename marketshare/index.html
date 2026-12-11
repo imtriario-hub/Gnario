@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market Share JMFI Oktober 2026</title>
+<style>
+:root{--g:#1E7B3C;--gd:#14572a;--o:#F28C1E;--ink:#23302a;--mut:#6b7872;--line:#dde5e0;--bg:#f5f8f6;--card:#fff;--up:#15803D;--dn:#C00000;--hl:#FDF1E3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#e6efe9;--mut:#9fb0a7;--line:#2c3a33;--bg:#0f1713;--card:#16221b;--hl:#3a2a14;--up:#4ade80;--dn:#ff7b7b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:var(--g);color:#fff;padding:22px 16px 0}
+.wrap{max-width:1100px;margin:0 auto}
+h1{margin:0 0 4px;font-size:clamp(20px,3.4vw,28px)}
+header p{margin:0 0 14px;opacity:.9;font-size:14px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{border:0;background:rgba(255,255,255,.14);color:#fff;padding:10px 16px;border-radius:8px 8px 0 0;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--bg);color:var(--g);font-weight:700}
+main{padding:20px 16px 48px}
+section{display:none}section.on{display:block}
+h2{font-size:20px;margin:6px 0 4px;color:var(--g)}
+.sub{color:var(--mut);margin:0 0 16px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card .k{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.card .v{font-size:28px;font-weight:700;color:var(--g);line-height:1.2}
+.card .v.o{color:var(--o)}
+.card .d{font-size:13px;color:var(--mut)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px;overflow-x:auto}
+.box h3{margin:0 0 8px;font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{background:var(--g);color:#fff;text-align:right;padding:7px 8px;font-weight:600;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+tr.j td{background:var(--hl);font-weight:700;color:var(--ink)}
+tr.tot td{font-weight:700;background:rgba(30,123,60,.07)}
+.up{color:var(--up);font-weight:600}.dn{color:var(--dn);font-weight:600}.nu{color:var(--mut)}
+.note{background:var(--hl);border-left:4px solid var(--o);padding:10px 14px;border-radius:6px;margin:12px 0;font-size:14px}
+ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0}
+.legend{font-size:13px;color:var(--mut)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.row label{font-size:14px}
+footer{color:var(--mut);font-size:12.5px;max-width:1100px;margin:0 auto;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Market Share JMFI: Oktober 2026</h1>
+<p>Jatim, NTT dan HSO NTB · data 1–31 Oktober 2026 dibanding September 2026 · JMFI = kolom MPMFI di data</p>
+<nav id="nav"></nav>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer>Sumber: Marketshare_1-31_October.xls, Dashboard_SO_NTB_OKT_2026.xlsx, Data MS BY DP MD Mulia Jun-Sep 2026. Angka share Semua DP mengikuti pembulatan 0,1% dari file sumber. Halaman dibuat otomatis dari data; bukan dokumen resmi perusahaan.</footer>
+<script>
+const MS={"fin": ["ADIRA", "BCAF", "FIF", "IMFI", "MCF", "MF", "JMFI", "MUF", "SOF", "WOM"], "cashcredit": {"Cash": {"mon_sep": 0.025, "mon_okt": 0.091, "ytd": 0.053, "ms_agu": 0.572, "ms_sep": 0.568, "ms_okt": 0.582, "ms_ytd": 0.571}, "Credit": {"mon_sep": 0.04, "mon_okt": 0.029, "ytd": -0.161, "ms_agu": 0.428, "ms_sep": 0.432, "ms_okt": 0.418, "ms_ytd": 0.429}, "Total": {"mon_sep": 0.032, "mon_okt": 0.064, "ytd": -0.051, "ms_agu": 1, "ms_sep": 1, "ms_okt": 1, "ms_ytd": 1}}, "scopes": {"ALL": {"Sep": {"all": {"share": [0.148, 0.059, 0.321, 0.097, 0.025, 0.05, 0.038, 0.076, 0.15, 0.003], "rank": [3, 6, 1, 4, 9, 7, 8, 5, 2, 10]}, "dp15": {"share": [0.14886, 0.10007, 0.27599, 0.12247, 0.03251, 0.05665, 0.08763, 0.0666, 0.10671, 0.00251], "rank": [2, 5, 1, 3, 9, 8, 6, 7, 4, 10]}, "dplo": {"share": [0.15624, 0.03044, 0.37614, 0.08292, 0.02064, 0.04781, 0.0014, 0.08794, 0.1929, 0.00357], "rank": [3, 7, 1, 5, 8, 6, 10, 4, 2, 9]}}, "Okt": {"all": {"share": [0.157, 0.056, 0.309, 0.099, 0.03, 0.05, 0.038, 0.082, 0.149, 0], "rank": [2, 6, 1, 4, 9, 7, 8, 5, 3, 10]}, "dp15": {"share": [0.15966, 0.09327, 0.27271, 0.12774, 0.02787, 0.05768, 0.08538, 0.0718, 0.10389, 0.0], "rank": [2, 5, 1, 3, 9, 8, 6, 7, 4, 10]}, "dplo": {"share": [0.16332, 0.02933, 0.3553, 0.08147, 0.03338, 0.04672, 0.00212, 0.0949, 0.19347, 0.0], "rank": [3, 8, 1, 5, 7, 6, 9, 4, 2, 10]}}}, "JATIM": {"Sep": {"all": {"share": [0.153, 0.07, 0.306, 0.089, 0.025, 0.063, 0.03, 0.094, 0.167, 0.002], "rank": [3, 6, 1, 5, 9, 7, 8, 4, 2, 10]}, "dp15": {"share": [0.17991, 0.07887, 0.28789, 0.10778, 0.01967, 0.04887, 0.05221, 0.07864, 0.1447, 0.00147], "rank": [2, 5, 1, 4, 9, 8, 7, 6, 3, 10]}, "dplo": {"share": [0.16527, 0.0241, 0.37375, 0.06289, 0.01347, 0.0439, 0.00048, 0.10836, 0.20739, 0.00039], "rank": [3, 7, 1, 5, 8, 6, 9, 4, 2, 10]}}, "Okt": {"all": {"share": [0.164, 0.066, 0.294, 0.093, 0.029, 0.06, 0.029, 0.099, 0.165, 0], "rank": [3, 6, 1, 5, 8, 7, 8, 4, 2, 10]}, "dp15": {"share": [0.20045, 0.07054, 0.2939, 0.11704, 0.01659, 0.04571, 0.04973, 0.07545, 0.13051, 8e-05], "rank": [2, 6, 1, 4, 9, 8, 7, 5, 3, 10]}, "dplo": {"share": [0.17747, 0.0229, 0.33448, 0.06384, 0.02155, 0.04166, 0.00049, 0.11609, 0.22139, 0.00013], "rank": [3, 7, 1, 5, 8, 6, 9, 4, 2, 10]}}}, "NTT": {"Sep": {"all": {"share": [0.196, 0, 0.327, 0.133, 0, 0, 0.073, 0.004, 0.015, 0], "rank": [2, 7, 1, 3, 7, 7, 4, 6, 5, 7]}, "dp15": {"share": [0.24147, 0.0, 0.27264, 0.17213, 0.0, 0.0, 0.29464, 0.00151, 0.01761, 0.0], "rank": [3, 7, 2, 4, 7, 7, 1, 6, 5, 7]}, "dplo": {"share": [0.27191, 0.0, 0.51496, 0.18084, 0.0, 0.0, 0.00389, 0.00718, 0.02122, 0.0], "rank": [2, 7, 1, 3, 7, 7, 6, 5, 4, 7]}}, "Okt": {"all": {"share": [0.196, 0, 0.337, 0.131, 0, 0, 0.073, 0.005, 0.013, 0], "rank": [2, 7, 1, 3, 7, 7, 4, 6, 5, 7]}, "dp15": {"share": [0.23023, 0.0, 0.30696, 0.16306, 0.0, 0.0, 0.28101, 0.00138, 0.01736, 0.0], "rank": [3, 7, 1, 4, 7, 7, 2, 6, 5, 7]}, "dplo": {"share": [0.27351, 0.0, 0.51237, 0.17846, 0.0, 0.0, 0.0094, 0.0091, 0.01715, 0.0], "rank": [2, 7, 1, 3, 7, 7, 5, 6, 4, 7]}}}}, "kab": [{"name": "Kediri", "all_sep": 0.022, "all_okt": 0.027, "rank_sep": 7, "rank_okt": 7, "dp15_sep": 0.06578, "dp15_okt": 0.08073, "rivals": [["ADIRA", 0.0523], ["FIF", 0.0109]]}, {"name": "Tulungagung", "all_sep": 0.038, "all_okt": 0.027, "rank_sep": 4, "rank_okt": 5, "dp15_sep": 0.08628, "dp15_okt": 0.07056, "rivals": [["ADIRA", 0.0442], ["IMFI", 0.0192]]}, {"name": "Trenggalek", "all_sep": 0, "all_okt": 0, "rank_sep": null, "rank_okt": null, "dp15_sep": 0.0, "dp15_okt": 0.0, "rivals": [["FIF", 0.1249], ["IMFI", 0.0797]]}, {"name": "Nganjuk", "all_sep": 0.026, "all_okt": 0.025, "rank_sep": 8, "rank_okt": 8, "dp15_sep": 0.08096, "dp15_okt": 0.08099, "rivals": [["FIF", 0.0545], ["MUF", 0.0446]]}, {"name": "Probolinggo", "all_sep": 0.113, "all_okt": 0.118, "rank_sep": 5, "rank_okt": 5, "dp15_sep": 0.15001, "dp15_okt": 0.14576, "rivals": [["ADIRA", 0.085], ["IMFI", 0.0158]]}, {"name": "Pasuruan", "all_sep": 0.081, "all_okt": 0.067, "rank_sep": 4, "rank_okt": 4, "dp15_sep": 0.13234, "dp15_okt": 0.11209, "rivals": [["FIF", 0.0684], ["IMFI", 0.0228]]}, {"name": "Lumajang", "all_sep": 0, "all_okt": 0, "rank_sep": null, "rank_okt": null, "dp15_sep": 0.0, "dp15_okt": 0.0, "rivals": [["IMFI", 0.0241], ["FIF", 0.0178]]}, {"name": "Bangkalan", "all_sep": 0, "all_okt": 0, "rank_sep": null, "rank_okt": null, "dp15_sep": 0.0, "dp15_okt": 0.0, "rivals": [["FIF", 0.065], ["WOM", 0.0]]}, {"name": "Pamekasan", "all_sep": 0, "all_okt": 0, "rank_sep": null, "rank_okt": null, "dp15_sep": 0.0, "dp15_okt": 0.0, "rivals": [["FIF", 0.0739], ["WOM", 0.0]]}, {"name": "Sumenep", "all_sep": 0, "all_okt": 0, "rank_sep": null, "rank_okt": null, "dp15_sep": 0.0, "dp15_okt": 0.0, "rivals": [["MUF", 0.0161], ["ADIRA", 0.0001]]}, {"name": "Sampang", "all_sep": 0, "all_okt": 0, "rank_sep": null, "rank_okt": null, "dp15_sep": 0.0, "dp15_okt": 0.0, "rivals": [["ADIRA", 0.1579], ["WOM", 0.0]]}, {"name": "Bondowoso", "all_sep": 0, "all_okt": 0, "rank_sep": null, "rank_okt": null, "dp15_sep": 0.0, "dp15_okt": 0.0, "rivals": [["SOF", 0.0785], ["ADIRA", 0.0061]]}, {"name": "Banyuwangi", "all_sep": 0, "all_okt": 0, "rank_sep": null, "rank_okt": null, "dp15_sep": 0.0, "dp15_okt": 0.0, "rivals": [["BCAF", 0.0246], ["FIF", 0.0244]]}, {"name": "Jember", "all_sep": 0, "all_okt": 0, "rank_sep": null, "rank_okt": null, "dp15_sep": 0.0, "dp15_okt": 0.0, "rivals": [["IMFI", 0.0305], ["MUF", 0.0126]]}, {"name": "Situbondo", "all_sep": 0, "all_okt": 0, "rank_sep": null, "rank_okt": null, "dp15_sep": 0.0, "dp15_okt": 0.0, "rivals": [["MUF", 0.0362], ["BCAF", 0.0073]]}, {"name": "Surabaya", "all_sep": 0.018, "all_okt": 0.022, "rank_sep": 8, "rank_okt": 8, "dp15_sep": 0.0416, "dp15_okt": 0.04748, "rivals": [["ADIRA", 0.0275], ["SOF", 0.019]]}, {"name": "Bojonegoro", "all_sep": 0, "all_okt": 0, "rank_sep": null, "rank_okt": null, "dp15_sep": 0.0, "dp15_okt": 0.0, "rivals": [["MF", 0.071], ["FIF", 0.0279]]}, {"name": "Tuban", "all_sep": 0, "all_okt": 0, "rank_sep": null, "rank_okt": null, "dp15_sep": 0.0, "dp15_okt": 0.0, "rivals": [["BCAF", 0.0721], ["MF", 0.0181]]}, {"name": "Lamongan", "all_sep": 0, "all_okt": 0, "rank_sep": null, "rank_okt": null, "dp15_sep": 0.0, "dp15_okt": 0.0, "rivals": [["IMFI", 0.0366], ["ADIRA", 0.018]]}, {"name": "Gresik", "all_sep": 0.045, "all_okt": 0.042, "rank_sep": 8, "rank_okt": 8, "dp15_sep": 0.11316, "dp15_okt": 0.10733, "rivals": [["ADIRA", 0.0642], ["MF", 0.0222]]}, {"name": "Sidoarjo", "all_sep": 0.028, "all_okt": 0.03, "rank_sep": 8, "rank_okt": 9, "dp15_sep": 0.06189, "dp15_okt": 0.0704, "rivals": [["BCAF", 0.0188], ["SOF", 0.0025]]}, {"name": "Mojokerto", "all_sep": 0.069, "all_okt": 0.058, "rank_sep": 7, "rank_okt": 9, "dp15_sep": 0.17652, "dp15_okt": 0.14214, "rivals": [["MUF", 0.055], ["IMFI", 0.0362]]}, {"name": "Jombang", "all_sep": 0.125, "all_okt": 0.138, "rank_sep": 3, "rank_okt": 3, "dp15_sep": 0.3106, "dp15_okt": 0.36114, "rivals": [["MF", 0.0234], ["IMFI", 0.0151]]}, {"name": "Madiun", "all_sep": 0.029, "all_okt": 0.014, "rank_sep": 6, "rank_okt": 6, "dp15_sep": 0.06275, "dp15_okt": 0.03672, "rivals": [["FIF", 0.0558], ["ADIRA", 0.0363]]}, {"name": "Magetan", "all_sep": 0, "all_okt": 0, "rank_sep": null, "rank_okt": null, "dp15_sep": 0.0, "dp15_okt": 0.0, "rivals": [["ADIRA", 0.2424], ["SOF", 0.0524]]}, {"name": "Ngawi", "all_sep": 0.024, "all_okt": 0.003, "rank_sep": 8, "rank_okt": 8, "dp15_sep": 0.04897, "dp15_okt": 0.00699, "rivals": [["FIF", 0.0413], ["IMFI", 0.0332]]}, {"name": "Pacitan", "all_sep": 0, "all_okt": 0, "rank_sep": null, "rank_okt": null, "dp15_sep": 0.0, "dp15_okt": 0.0, "rivals": [["ADIRA", 0.1116], ["SOF", 0.0322]]}, {"name": "Ponorogo", "all_sep": 0.022, "all_okt": 0.042, "rank_sep": 8, "rank_okt": 7, "dp15_sep": 0.07066, "dp15_okt": 0.1183, "rivals": [["FIF", 0.0721], ["IMFI", 0.0631]]}, {"name": "Blitar", "all_sep": 0.113, "all_okt": 0.086, "rank_sep": 4, "rank_okt": 6, "dp15_sep": 0.20867, "dp15_okt": 0.14779, "rivals": [["MUF", 0.0731], ["ADIRA", 0.0452]]}, {"name": "Malang", "all_sep": 0.035, "all_okt": 0.044, "rank_sep": 7, "rank_okt": 7, "dp15_sep": 0.06085, "dp15_okt": 0.07528, "rivals": [["MF", 0.0241], ["IMFI", 0.0173]]}]}, HS={"order": ["Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt"], "months": {"Mar": {"sales": 9506, "cash": 4298, "kredit": 5208, "FIF": 3518, "JMFI": 320, "ADIRA": 335, "OTO": 597, "NSC": 438}, "Apr": {"sales": 9439, "cash": 4564, "kredit": 4875, "FIF": 3318, "JMFI": 288, "ADIRA": 302, "OTO": 562, "NSC": 405}, "Mei": {"sales": 10109, "cash": 5279, "kredit": 4830, "FIF": 3353, "JMFI": 269, "ADIRA": 256, "OTO": 595, "NSC": 357}, "Jun": {"sales": 10505, "cash": 5682, "kredit": 4823, "FIF": 3401, "JMFI": 270, "ADIRA": 238, "OTO": 485, "NSC": 429}, "Jul": {"sales": 10766, "cash": 5946, "kredit": 4820, "FIF": 3351, "JMFI": 246, "ADIRA": 236, "OTO": 588, "NSC": 399}, "Agu": {"sales": 9895, "cash": 5313, "kredit": 4582, "FIF": 3201, "JMFI": 259, "ADIRA": 228, "OTO": 524, "NSC": 370}, "Sep": {"sales": 10071, "cash": 5518, "kredit": 4553, "FIF": 3199, "JMFI": 250, "ADIRA": 266, "OTO": 530, "NSC": 308}, "Okt": {"sales": 9517, "cash": 5387, "kredit": 4130, "FIF": 2824, "JMFI": 213, "ADIRA": 304, "OTO": 532, "NSC": 257}}, "groups": [{"name": "SO (HSO)", "agu": 144, "sep": 116, "okt": 107}, {"name": "MPM", "agu": 33, "sep": 48, "okt": 34}, {"name": "SPS", "agu": 32, "sep": 38, "okt": 23}, {"name": "KRIDA", "agu": 25, "sep": 25, "okt": 31}, {"name": "DAYA", "agu": 9, "sep": 8, "okt": 3}, {"name": "RINA MOTOR", "agu": 8, "sep": 8, "okt": 14}, {"name": "TDM", "agu": 8, "sep": 7, "okt": 1}], "areas": [{"name": "Lombok Barat", "k0": 1830, "k1": 1607, "j0": 78, "j1": 62}, {"name": "Lombok Tengah", "k0": 772, "k1": 697, "j0": 57, "j1": 55}, {"name": "Lombok Timur", "k0": 1130, "k1": 1101, "j0": 105, "j1": 82}, {"name": "Sumbawa", "k0": 435, "k1": 412, "j0": 10, "j1": 14}, {"name": "Dompu", "k0": 69, "k1": 58, "j0": 0, "j1": 0}, {"name": "Bima", "k0": 317, "k1": 255, "j0": 0, "j1": 0}], "dealers": [{"name": "Krida Mataram", "sep": 1, "okt": 1}, {"name": "SPS Mataram", "sep": 4, "okt": 3}, {"name": "Daya Motor", "sep": 0, "okt": 1}, {"name": "Daya Selaparang", "sep": 8, "okt": 2}, {"name": "SO Cakranegara", "sep": 1, "okt": 1}, {"name": "MPM", "sep": 9, "okt": 4}, {"name": "SO Ampenan", "sep": 23, "okt": 17}, {"name": "Krida Tanjung", "sep": 13, "okt": 17}, {"name": "NSS Mataram", "sep": 0, "okt": 0}, {"name": "SO Tanjung", "sep": 4, "okt": 2}, {"name": "SO Gerung", "sep": 8, "okt": 13}, {"name": "TDM Mataram", "sep": 7, "okt": 1}, {"name": "Krida Praya", "sep": 1, "okt": 1}, {"name": "SO Praya", "sep": 33, "okt": 34}, {"name": "SO Kopang", "sep": 23, "okt": 20}, {"name": "Krida Selong", "sep": 9, "okt": 7}, {"name": "SPS Paok Motong", "sep": 34, "okt": 20}, {"name": "SO Masbagik", "sep": 15, "okt": 11}, {"name": "MPM Lotim", "sep": 39, "okt": 30}, {"name": "Rina Motor", "sep": 8, "okt": 14}, {"name": "Krida Sumbawa", "sep": 1, "okt": 5}, {"name": "Krida Taliwang", "sep": 0, "okt": 0}, {"name": "NSS Sumbawa", "sep": 0, "okt": 0}, {"name": "SO Sumbawa", "sep": 9, "okt": 9}, {"name": "Krida Dompu", "sep": 0, "okt": 0}, {"name": "Padolo Jaya Motor", "sep": 0, "okt": 0}, {"name": "Krida Bima", "sep": 0, "okt": 0}, {"name": "SO Bima", "sep": 0, "okt": 0}, {"name": "TDM", "sep": 0, "okt": 0}]};
+const J=MS.fin.indexOf('JMFI');
+const f1=x=>(x*100).toFixed(1).replace('.',',')+'%';
+const n0=x=>Math.round(x).toLocaleString('id-ID');
+const pp=x=>{const v=Math.round(x*1000)/10;return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1).replace('.',',')};
+const sg=x=>(x>0?'+':x<0?'−':'')+n0(Math.abs(x));
+const pc=x=>(x>0?'+':x<0?'−':'')+(Math.abs(x)*100).toFixed(1).replace('.',',')+'%';
+const cls=x=>Math.abs(x)<0.0005?'nu':x>0?'up':'dn';
+const rk=(r,s)=>s>0?'#'+r+' · ':'';
+const sc=MS.scopes, cashc=MS.cashcredit;
+const NAMES={ALL:'Semua wilayah (Jatim + NTT)',JATIM:'Jatim (28 kabupaten)',NTT:'NTT'};
+function rankTable(key,metric){
+  const a=sc[key].Sep[metric], b=sc[key].Okt[metric];
+  const idx=[...MS.fin.keys()].sort((x,y)=>b.share[y]-b.share[x]);
+  let h=`<table><tr><th>Multifinance</th><th>Sep</th><th>Okt</th><th>Selisih (poin)</th></tr>`;
+  for(const i of idx){const d=b.share[i]-a.share[i];
+    h+=`<tr class="${i==J?'j':''}"><td>${MS.fin[i]==='JMFI'?'JMFI':MS.fin[i]}</td><td>${rk(a.rank[i],a.share[i])}${a.share[i]>0?f1(a.share[i]):'-'}</td><td>${rk(b.rank[i],b.share[i])}${b.share[i]>0?f1(b.share[i]):'-'}</td><td class="${cls(d)}">${pp(d)}</td></tr>`}
+  return h+'</table>';
+}
+function gapLine(key,metric){
+  const a=sc[key].Sep[metric], b=sc[key].Okt[metric]; const r=b.rank[J];
+  const idx=[...MS.fin.keys()].sort((x,y)=>b.share[y]-b.share[x]);
+  const pos=idx.indexOf(J); const above=idx[pos-1], below=idx[pos+1];
+  const d=b.share[J]-a.share[J];
+  let t=`JMFI #${r} (${f1(b.share[J])}), ${Math.abs(d)<0.0005?'sama dengan':d>0?'naik dari':'turun dari'} ${f1(a.share[J])} di September (peringkat ${a.rank[J]}).`;
+  if(above!==undefined) t+=` Selisih ke ${MS.fin[above]}: ${((b.share[above]-b.share[J])*100).toFixed(1).replace('.',',')} poin.`;
+  if(below!==undefined) t+=` Unggul ${((b.share[J]-b.share[below])*100).toFixed(1).replace('.',',')} poin dari ${MS.fin[below]}.`;
+  return t;
+}
+function dpSection(metric,title,sub,extra){
+  let h=`<h2>${title}</h2><p class="sub">${sub}</p>${extra||''}<div class="grid3">`;
+  for(const k of ['ALL','JATIM','NTT'])
+    h+=`<div class="box"><h3>${NAMES[k]}</h3>${rankTable(k,metric)}<p class="legend" style="margin-top:8px">${gapLine(k,metric)}</p></div>`;
+  return h+'</div>';
+}
+/* ---------- Ringkasan ---------- */
+function ringkasan(){
+  const A=sc.ALL, N=sc.NTT, Jt=sc.JATIM;
+  const cc=cashc;
+  let h=`<h2>Ringkasan Oktober 2026</h2><p class="sub">Perbandingan 1–31 Oktober dengan 1–30 September 2026.</p>
+  <div class="cards">
+   <div class="card"><div class="k">Penjualan cash</div><div class="v">${pc(cc.Cash.mon_okt)}</div><div class="d">Okt vs Sep · YTD ${pc(cc.Cash.ytd)}</div></div>
+   <div class="card"><div class="k">Penjualan credit</div><div class="v">${pc(cc.Credit.mon_okt)}</div><div class="d">Okt vs Sep · YTD ${pc(cc.Credit.ytd)}</div></div>
+   <div class="card"><div class="k">Porsi cash</div><div class="v">${f1(cc.Cash.ms_okt)}</div><div class="d">Sep ${f1(cc.Cash.ms_sep)} · Agu ${f1(cc.Cash.ms_agu)}</div></div>
+   <div class="card"><div class="k">JMFI semua DP</div><div class="v o">${f1(A.Okt.all.share[J])}</div><div class="d">#${A.Okt.all.rank[J]} semua wilayah · Sep ${f1(A.Sep.all.share[J])} (#${A.Sep.all.rank[J]})</div></div>
+   <div class="card"><div class="k">JMFI DP ≥15%</div><div class="v o">${f1(A.Okt.dp15.share[J])}</div><div class="d">#${A.Okt.dp15.rank[J]} semua wilayah · Sep ${f1(A.Sep.dp15.share[J])}</div></div>
+   <div class="card"><div class="k">JMFI di NTT, DP ≥15%</div><div class="v o">${f1(N.Okt.dp15.share[J])}</div><div class="d">#${N.Okt.dp15.rank[J]} (Sep #${N.Sep.dp15.rank[J]} · ${f1(N.Sep.dp15.share[J])})</div></div>
+  </div>
+  <div class="box"><h3>Istilah</h3><ul>
+   <li><b>Share (market share)</b>: jumlah kontrak kredit satu multifinance dibagi total kontrak kredit di wilayah itu.</li>
+   <li><b>Semua DP</b>: semua kontrak dihitung, berapa pun uang muka (DP). <b>DP ≥15%</b>: hanya kontrak dengan DP 15% ke atas; ini segmen yang digarap JMFI. <b>DP &lt;15%</b>: kontrak dengan DP di bawah 15%.</li>
+   <li><b>Peringkat</b>: urutan di antara 10 multifinance; nilai yang sama berbagi peringkat. Tanda "-" berarti tidak ada penjualan.</li>
+   <li><b>Cara hitung DP ≥15%</b>: share multifinance × (porsi kontraknya di DP 15–&lt;20% + DP ≥20%), lalu dijadikan 100% di tiap wilayah. Jatim = 28 kabupaten (tidak termasuk Blitar dan Malang), dijumlahkan tanpa bobot volume.</li>
+  </ul></div>
+  <div class="box"><h3>Temuan utama</h3><ul>
+   <li>Pasar credit tumbuh +${(cc.Credit.mon_okt*100).toFixed(1).replace('.',',')}% sedangkan cash tumbuh +${(cc.Cash.mon_okt*100).toFixed(1).replace('.',',')}%, sehingga porsi cash naik ke ${f1(cc.Cash.ms_okt)}. Sepanjang tahun (YTD) credit masih turun ${(Math.abs(cc.Credit.ytd)*100).toFixed(1).replace('.',',')}%.</li>
+   <li>Semua DP: JMFI bertahan di #${A.Okt.all.rank[J]} semua wilayah (${f1(A.Okt.all.share[J])}), #${Jt.Okt.all.rank[J]} di Jatim (${f1(Jt.Sep.all.share[J])} → ${f1(Jt.Okt.all.share[J])}), #${N.Okt.all.rank[J]} di NTT (${f1(N.Okt.all.share[J])}).</li>
+   <li>DP ≥15%: JMFI #${A.Okt.dp15.rank[J]} semua wilayah (${f1(A.Sep.dp15.share[J])} → ${f1(A.Okt.dp15.share[J])}), #${Jt.Okt.dp15.rank[J]} di Jatim (${f1(Jt.Sep.dp15.share[J])} → ${f1(Jt.Okt.dp15.share[J])}). Di NTT JMFI turun dari #1 ke #2 karena FIF naik ke ${f1(N.Okt.dp15.share[MS.fin.indexOf('FIF')])}.</li>
+   <li>JMFI hampir tidak bermain di DP &lt;15%: ${f1(A.Okt.dplo.share[J])} semua wilayah (#${A.Okt.dplo.rank[J]}).</li>
+   <li>Kabupaten dengan penurunan terbesar: ${KAB_DN.map(k=>k.name+' ('+pp(k.all_okt-k.all_sep)+')').join(', ')}. Penurunan itu diikuti kenaikan FIF, MUF atau ADIRA di kabupaten yang sama (lihat tab Kabupaten).</li>
+  </ul></div>`;
+  return h;
+}
+/* ---------- Kabupaten ---------- */
+const KAB=[...MS.kab].sort((a,b)=>(a.all_okt-a.all_sep)-(b.all_okt-b.all_sep));
+const KAB_DN=KAB.filter(k=>k.all_okt-k.all_sep<-0.0095).slice(0,6);
+let showAll=false;
+function kabupaten(){
+  const rows=KAB.filter(k=>showAll||k.all_sep>0||k.all_okt>0);
+  let h=`<h2>Naik turun share JMFI per kabupaten</h2><p class="sub">Urut dari yang paling turun ke yang paling naik (Okt vs Sep, dalam poin share). Peringkat di antara 10 multifinance.</p>
+  <div class="row"><label><input type="checkbox" id="chk" ${showAll?'checked':''}> Tampilkan juga kabupaten tanpa penjualan JMFI</label></div>
+  <div class="box"><table><tr><th>Kabupaten</th><th>Semua DP Sep</th><th>Semua DP Okt</th><th>Selisih</th><th>Peringkat Sep → Okt</th><th>DP ≥15% Sep</th><th>DP ≥15% Okt</th><th>Pesaing naik terbesar (DP ≥15%)</th></tr>`;
+  for(const k of rows){const d=k.all_okt-k.all_sep, d2=(k.dp15_okt??0)-(k.dp15_sep??0);
+    const riv=d<-0.0095&&k.rivals?k.rivals.map(r=>r[0]+' '+pp(r[1])).join(', '):'';
+    h+=`<tr><td>${k.name}</td><td>${k.all_sep>0?f1(k.all_sep):'-'}</td><td>${k.all_okt>0?f1(k.all_okt):'-'}</td><td class="${cls(d)}">${pp(d)}</td><td>${k.rank_sep?'#'+k.rank_sep:'-'} → ${k.rank_okt?'#'+k.rank_okt:'-'}</td><td>${k.dp15_sep>0?f1(k.dp15_sep):'-'}</td><td>${k.dp15_okt>0?f1(k.dp15_okt):'-'}</td><td style="text-align:left">${riv}</td></tr>`}
+  return h+`</table></div><p class="legend">Selisih Semua DP memakai share yang dibulatkan 0,1% di file sumber, jadi selisih kecil (0,0 sampai ±0,1) bisa karena pembulatan. JMFI punya penjualan di ${KAB.filter(k=>k.all_okt>0).length} dari ${KAB.length} kabupaten Jatim (termasuk Blitar dan Malang).</p>`;
+}
+/* ---------- HSO ---------- */
+function hso(){
+  const M=HS.months,O=HS.order; const sh=(m,k)=>M[m][k]/M[m].kredit;
+  const ranks=m=>{const it=[['FIF',M[m].FIF],['OTO',M[m].OTO],['ADIRA',M[m].ADIRA],['NSC & lain',M[m].NSC],['JMFI',M[m].JMFI]].sort((a,b)=>b[1]-a[1]);return it};
+  const jr=m=>ranks(m).findIndex(x=>x[0]==='JMFI')+1;
+  const S=M.Sep,Ok=M.Okt;
+  let h=`<h2>Market Share All DP HSO NTB</h2><p class="sub">Semua kategori DP · wilayah NTB · Agustus–Oktober 2026. JMFI ${f1(sh('Sep','JMFI'))} → ${f1(sh('Okt','JMFI'))}, tetap peringkat ${jr('Okt')}.</p>
+  <div class="box"><h3>Istilah</h3><ul>
+   <li><b>HSO</b>: kelompok Sales Office (SO) yang di dashboard disebut "Total Astra Group": SO Ampenan, Cakranegara, Gerung, Tanjung, Praya, Kopang, Masbagik, Sumbawa, Bima. <b>Non HSO</b>: dealer group lain (Krida, SPS, TDM, MPM, Daya, Rina Motor, NSS, Padolo).</li>
+   <li><b>Total kredit</b>: unit penjualan kredit semua multifinance di NTB. <b>OTO</b> = SOF di file Mulia. <b>NSC &amp; lain</b>: NSC, WOM dan multifinance lain digabung. Peringkat JMFI dihitung dari 5 kelompok: FIF, OTO, ADIRA, NSC &amp; lain, JMFI.</li></ul></div>
+  <div class="grid3">`;
+  for(const m of ['Agu','Sep','Okt']){
+    h+=`<div class="box"><h3>${m==='Agu'?'Agustus':m==='Sep'?'September':'Oktober'} <span class="legend">· total kredit ${n0(M[m].kredit)}</span></h3><table><tr><th>Multifinance</th><th>Unit</th><th>Share</th></tr>`;
+    for(const [k,v] of ranks(m)) h+=`<tr class="${k==='JMFI'?'j':''}"><td>${k}</td><td>${n0(v)}</td><td>${f1(v/M[m].kredit)}</td></tr>`;
+    h+='</table></div>';}
+  h+='</div>';
+  h+=`<div class="box"><h3>JMFI per kelompok dealer (unit)</h3><table><tr><th>Kelompok</th><th>Agu</th><th>Sep</th><th>Okt</th><th>Selisih Sep–Okt</th><th>Selisih Agu–Okt</th></tr>`;
+  let t=[0,0,0];
+  for(const g of HS.groups){t[0]+=g.agu;t[1]+=g.sep;t[2]+=g.okt;h+=`<tr><td>${g.name}</td><td>${g.agu}</td><td>${g.sep}</td><td>${g.okt}</td><td class="${cls(g.okt-g.sep)}">${sg(g.okt-g.sep)}</td><td class="${cls(g.okt-g.agu)}">${sg(g.okt-g.agu)}</td></tr>`}
+  h+=`<tr class="tot"><td>Total JMFI</td><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td class="${cls(t[2]-t[1])}">${sg(t[2]-t[1])}</td><td class="${cls(t[2]-t[0])}">${sg(t[2]-t[0])}</td></tr></table>
+  <p class="legend" style="margin-top:8px">Angka Agustus per kelompok diambil dari slide contoh pengguna; September dan Oktober dari Dashboard SO NTB.</p></div>`;
+  h+=`<div class="box"><h3>Rasio bulanan sejak Maret</h3><table><tr><th></th>${O.map(m=>`<th>${m}</th>`).join('')}</tr>`;
+  const row=(lab,fn,c)=>`<tr class="${c||''}"><td>${lab}</td>${O.map(m=>`<td>${fn(m)}</td>`).join('')}</tr>`;
+  h+=row('Total penjualan (unit)',m=>n0(M[m].sales))+row('Total kredit (unit)',m=>n0(M[m].kredit))+row('Kredit dari penjualan',m=>f1(M[m].kredit/M[m].sales))
+   +row('FIF',m=>f1(sh(m,'FIF')))+row('OTO',m=>f1(sh(m,'OTO')))+row('ADIRA',m=>f1(sh(m,'ADIRA')))+row('NSC & lain',m=>f1(sh(m,'NSC')))
+   +row('JMFI (unit)',m=>n0(M[m].JMFI),'j')+row('Share JMFI',m=>f1(sh(m,'JMFI')),'j')+row('Peringkat JMFI (dari 5)',m=>'#'+jr(m),'j')+'</table></div>';
+  h+=`<div class="box"><h3>JMFI per wilayah (Sep vs Okt)</h3><table><tr><th>Wilayah</th><th>Kredit Sep</th><th>Kredit Okt</th><th>JMFI Sep</th><th>JMFI Okt</th><th>Selisih</th><th>Share Sep</th><th>Share Okt</th></tr>`;
+  for(const a of HS.areas) h+=`<tr><td>${a.name}</td><td>${n0(a.k0)}</td><td>${n0(a.k1)}</td><td>${a.j0}</td><td>${a.j1}</td><td class="${cls(a.j1-a.j0)}">${sg(a.j1-a.j0)}</td><td>${f1(a.j0/a.k0)}</td><td>${f1(a.j1/a.k1)}</td></tr>`;
+  h+=`</table></div><div class="grid3">`;
+  const dl=[...HS.dealers].map(d=>({...d,g:d.okt-d.sep})).filter(d=>d.g!==0).sort((a,b)=>a.g-b.g);
+  const dn=dl.filter(d=>d.g<0).slice(0,7), up=dl.filter(d=>d.g>0).reverse().slice(0,6);
+  h+=`<div class="box"><h3>Dealer: JMFI turun terbesar</h3><table><tr><th>Dealer</th><th>Sep</th><th>Okt</th><th>Selisih</th></tr>${dn.map(d=>`<tr><td>${d.name}</td><td>${d.sep}</td><td>${d.okt}</td><td class="dn">${sg(d.g)}</td></tr>`).join('')}</table></div>
+  <div class="box"><h3>Dealer: JMFI naik terbesar</h3><table><tr><th>Dealer</th><th>Sep</th><th>Okt</th><th>Selisih</th></tr>${up.map(d=>`<tr><td>${d.name}</td><td>${d.sep}</td><td>${d.okt}</td><td class="up">${sg(d.g)}</td></tr>`).join('')}</table></div></div>`;
+  h+=`<div class="note"><b>Temuan.</b> Total kredit NTB turun ${n0(S.kredit)} → ${n0(Ok.kredit)} unit (${pc(Ok.kredit/S.kredit-1)}). JMFI turun ${S.JMFI} → ${Ok.JMFI} unit (${pc(Ok.JMFI/S.JMFI-1)}), share ${f1(sh('Sep','JMFI'))} → ${f1(sh('Okt','JMFI'))}. Penurunan terbesar di Non HSO (${HS.groups.slice(1).reduce((a,g)=>a+g.sep,0)} → ${HS.groups.slice(1).reduce((a,g)=>a+g.okt,0)} unit). ADIRA naik ${S.ADIRA} → ${Ok.ADIRA} unit (${f1(sh('Okt','ADIRA'))}) dan berada di atas JMFI dengan selisih ${Ok.ADIRA-Ok.JMFI} unit.</div>`;
+  return h;
+}
+function catatan(){return `<h2>Catatan data</h2><div class="box"><ul>
+ <li>GAP di file 1-31 berarti Okt dikurangi Sep, sehingga angka Agustus per multifinance tidak bisa diturunkan dari file ini. Perbandingan memakai September dan Oktober (keduanya bulan penuh). Cash dan credit memuat juga pertumbuhan Sep vs Agu dan porsi Agustus.</li>
+ <li>Sel Sep TOTAL ALL untuk MUF, SOF, WOM rusak di file 1-31; nilainya dipulihkan dari file 1-15 (identik untuk September).</li>
+ <li>Jatim = 28 kabupaten (tanpa Blitar dan Malang), dijumlahkan tanpa bobot volume, jadi berbeda dari hitungan resmi Mulia.</li>
+ <li>Angka Agustus dan September di deck "Sep 2026 v2" berbeda dari file Mulia Jun–Sep (contoh semua DP All Wilayah September: 3,8% vs 3,59%). Belum ada keputusan mana yang jadi acuan.</li>
+ <li>HSO NTB: Agustus per kelompok dealer dari slide contoh; definisi HSO = 9 Sales Office adalah tafsiran dari dashboard (perlu konfirmasi).</li>
+ <li>Data activity cabang baru sampai 18 Oktober, jadi tidak dimuat di halaman ini.</li></ul></div>`}
+const TABS=[['ringkasan','Ringkasan',ringkasan],['alldp','Semua DP',()=>dpSection('all','Semua DP: JMFI bertahan di nomor 8','Ranking 10 multifinance, semua kategori DP, September dan Oktober 2026.')],
+ ['dp15','DP ≥15%',()=>dpSection('dp15','DP 15% ke atas: JMFI nomor 6 total, nomor 2 di NTT','Segmen fokus JMFI. Share dihitung ulang dari porsi kontrak per DP, lalu dijadikan 100%.')],
+ ['dplo','DP <15%',()=>dpSection('dplo','DP di bawah 15%: segmen yang hampir tidak digarap JMFI','Share JMFI sangat kecil di segmen ini.')],
+ ['kab','Kabupaten',kabupaten],['hso','HSO NTB',hso],['cat','Catatan data',catatan]];
+const nav=document.getElementById('nav'), app=document.getElementById('app');
+function show(id){
+  nav.innerHTML=TABS.map(t=>`<button class="${t[0]===id?'on':''}" data-id="${t[0]}">${t[1]}</button>`).join('');
+  app.innerHTML=TABS.find(t=>t[0]===id)[2]();
+  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
+  const c=document.getElementById('chk'); if(c) c.onchange=()=>{showAll=c.checked;show('kab')};
+  window.scrollTo(0,0);
+}
+const go=()=>{const id=location.hash.slice(1);show(TABS.some(t=>t[0]===id)?id:'ringkasan')};
+window.addEventListener('hashchange',go);go();
+</script>
+</body>
+</html>
